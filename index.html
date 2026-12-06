@@ -111,11 +111,20 @@ button.pri:disabled{opacity:.5;cursor:wait}
 .nt{margin:12px 0;padding:12px 14px;border-radius:12px;background:var(--warnbg);color:var(--warn);font-size:.95rem}
 .nt ol{margin:6px 0 0;padding-left:1.2rem}
 .how{padding-left:1.3rem}
-[hidden]{display:none!important}
+
+.cd{background:var(--ink);color:var(--bg);border-radius:16px;padding:16px 18px;margin:0 0 20px;text-align:center}
+.cd small{display:block;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;opacity:.8}
+.cd .t{display:flex;justify-content:center;gap:18px;margin-top:8px}
+.cd .t div{min-width:56px}
+.cd b{display:block;font-size:clamp(1.6rem,7vw,2.3rem);line-height:1.1;font-variant-numeric:tabular-nums}
+.cd span{font-size:.75rem;opacity:.8}
+.cd.end b{font-size:1.2rem}
+.aff-note{font-size:.85rem;color:var(--mute)}
 </style>
 </head>
 <body>
 <main>
+<div class="cd" id="cd" role="timer" aria-live="off"><small>Prazo limite de adequação à RDC 1.002/2025 (art. 182) · 11/12/2026</small><div class="t"><div><b id="cd-d">--</b><span>dias</span></div><div><b id="cd-h">--</b><span>horas</span></div><div><b id="cd-m">--</b><span>min</span></div><div><b id="cd-s">--</b><span>seg</span></div></div></div>
 <h1>Checklist completo da RDC 1.002/2025</h1>
 <p class="lead">Boas Práticas de Funcionamento dos serviços odontológicos, na ordem dos capítulos e seções da norma. Marque o tipo do seu serviço para ver só o que se aplica a ele.</p>
 <div class="deadline"><strong>Prazo (art. 182):</strong> 360 dias desde a publicação no DOU de 16/12/2025, o que leva a cerca de 11/12/2026. Confirme a contagem com a vigilância sanitária da sua cidade. Serviço novo, ou que volta a funcionar, cumpre tudo desde o início.</div>
@@ -132,7 +141,6 @@ button.pri:disabled{opacity:.5;cursor:wait}
 <div class='res' id='res' role='status' aria-live='polite' hidden></div>
 <div id='pops' hidden></div>
 </section>
-<div id="app" hidden>
 <p class="fl" id="tl">Tipo do seu serviço (marcado pelo questionário; ajuste se precisar)</p>
 <div class="filters" id="types" role="group" aria-labelledby="tl"></div>
 <div class="prog"><span id="count"></span><div class="bar"><i id="fill"></i></div></div>
@@ -142,8 +150,7 @@ button.pri:disabled{opacity:.5;cursor:wait}
 <button data-f="done" aria-pressed="false">Concluídos</button>
 </div>
 <div id="list"></div>
-<footer>Conferido com o texto da RDC nº 1.002/2025 na base de legislação da Anvisa, que não substitui a publicação oficial. “RDC 222/2018” indica o que a norma manda seguir em resíduos (art. 122). As sugestões de solução são práticas gerais, mais curtas nos itens menos frequentes, e não exigências da norma. Os links de compra abrem buscas no Mercado Livre com a especificação do produto. As faixas (econômica, intermediária, premium) descrevem o tipo de produto, não preços, e não verifiquei preço, estoque nem registro de cada anúncio. Para DEA, monitor, autoclave e indicadores, exija registro na Anvisa e nota fiscal (arts. 37 e 154). Em dúvida, consulte a vigilância sanitária.</footer>
-</div>
+<footer>Conferido com o texto da RDC nº 1.002/2025 na base de legislação da Anvisa, que não substitui a publicação oficial. “RDC 222/2018” indica o que a norma manda seguir em resíduos (art. 122). As sugestões de solução são práticas gerais, mais curtas nos itens menos frequentes, e não exigências da norma. Alguns links de compra de itens de consumo podem ser links de afiliado: se você comprar por eles, recebemos uma comissão, sem custo extra para você. Os links de compra abrem buscas no Mercado Livre com a especificação do produto. As faixas (econômica, intermediária, premium) descrevem o tipo de produto, não preços, e não verifiquei preço, estoque nem registro de cada anúncio. Para DEA, monitor, autoclave e indicadores, exija registro na Anvisa e nota fiscal (arts. 37 e 154). Em dúvida, consulte a vigilância sanitária.</footer>
 </main>
 <script>
 var TY=[["s","Sem anestesia"],["1","Classe I"],["1i","Classe I com sedação inalatória"],["2","Classe II (sedação endovenosa)"],["co","Consultório coletivo"],["cc","Centro cirúrgico"],["im","Sala de imagem"],["ex","Fora do estabelecimento"],["lp","Laboratório de prótese"]];
@@ -295,7 +302,8 @@ var KEY="rdc1002-v3",S={},F="all",SEL={},L=document.getElementById("list");
 try{S=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){S={}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
-function lk(q,u){return u||"https://lista.mercadolivre.com.br/"+q.trim().replace(/\s+/g,"-")}
+var AFF={}; /* COLE AQUI os links de afiliado: "consulta de busca":"https://meli.la/XXXX", */
+function lk(q,u){return AFF[q.trim()]||u||"https://lista.mercadolivre.com.br/"+q.trim().replace(/\s+/g,"-")}
 function show(a){var k=Object.keys(SEL);if(!k.length)return true;return a.split(" ").some(function(t){return t=="*"?k.some(function(s){return s!="lp"}):!!SEL[t]})}
 function buys(ks){var h="";ks.forEach(function(k){var x=B[k];h+='<div class="buy"><h3>Onde comprar: '+esc(x[0])+'</h3>';x[1].forEach(function(t,i){h+='<div class="tier"><strong>'+T[i]+'</strong><span>'+esc(t[0])+' · <a href="'+esc(lk(t[1],t[2]))+'" target="_blank" rel="noopener noreferrer">ver opções</a></span></div>'});h+='</div>'});return h}
 function draw(){
@@ -326,18 +334,8 @@ $('qs').innerHTML=Q.map(function(q){return `<fieldset><legend>${esc(q[1])}</lege
 function norm(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim()}
 function visaUrl(m,u){return (norm(m)=='rio de janeiro'&&u=='RJ')?'https://vigilanciasanitaria.prefeitura.rio/':'https://www.google.com/search?q='+encodeURIComponent('vigilância sanitária '+m+' '+u+' licença sanitária odontologia')}
 function paintChips(){Array.prototype.forEach.call(TB.children,function(b,i){b.setAttribute('aria-pressed',!!SEL[TY[i][0]])})}
-function showRes(m,u){$('app').hidden=false;var n=TY.filter(function(t){return SEL[t[0]]}).map(function(t){return t[1]}),rio=norm(m)=='rio de janeiro'&&u=='RJ',r=$('res');r.hidden=false;$('pops').hidden=true;r.innerHTML='<strong>Seu serviço se enquadra em:</strong> '+esc(n.join(', ')||'nenhum tipo marcado')+'. O checklist abaixo já mostra só o que se aplica a você.<p>Vigilância sanitária de '+esc(m)+'/'+esc(u)+': <a href="'+esc(visaUrl(m,u))+'" target="_blank" rel="noopener noreferrer">'+(rio?'abrir o site oficial':'buscar o site oficial')+'</a>. Normas municipais (código sanitário, taxas, documentos e roteiro de inspeção) podem exigir mais que a RDC, então confirme com a vigilância antes de obras e compras.</p><p id="dbmsg"></p><p><button type="button" class="pri" id="gp">Gerar meus POPs</button></p>'}
+function showRes(m,u){var n=TY.filter(function(t){return SEL[t[0]]}).map(function(t){return t[1]}),rio=norm(m)=='rio de janeiro'&&u=='RJ',r=$('res');r.hidden=false;$('pops').hidden=true;r.innerHTML='<strong>Seu serviço se enquadra em:</strong> '+esc(n.join(', ')||'nenhum tipo marcado')+'. O checklist abaixo já mostra só o que se aplica a você.<p>Vigilância sanitária de '+esc(m)+'/'+esc(u)+': <a href="'+esc(visaUrl(m,u))+'" target="_blank" rel="noopener noreferrer">'+(rio?'abrir o site oficial':'buscar o site oficial')+'</a>. Normas municipais (código sanitário, taxas, documentos e roteiro de inspeção) podem exigir mais que a RDC, então confirme com a vigilância antes de obras e compras.</p><p id="dbmsg"></p><p><button type="button" class="pri" id="gp">Gerar meus POPs</button></p>'}
 var saved=false;
-/* Google Sheets: cole a URL /exec do Apps Script e use o mesmo token do script (Code.gs) */
-var SHEETS_URL='https://script.google.com/macros/s/AKfycbyUf3jG_kGSpvxy7Sy4ttUNfGStGWgZZPaRNZzAZSBVxbWMcVfSDp3qRlaNELVKbF7lDw/exec';
-var SHEETS_TOKEN='GGgxWGOXzGbfPRmsOiMuY0RX6PbEhGCJ';
-function toSheets(l){
- if(!SHEETS_URL||SHEETS_URL.indexOf('https://script.google.com/')!=0)return Promise.reject(new Error('sem url'));
- return fetch(SHEETS_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({token:SHEETS_TOKEN,nome:l.nome,telefone:l.telefone,servico:TY.filter(function(t){return l.tipos.indexOf(t[0])>-1}).map(function(t){return t[1]}).join(', ')})});
-}
-function toDb(l){
- return (window.claude&&claude.use?Promise.all([claude.use('db'),claude.use('user')]):Promise.resolve([null,null])).then(function(r){if(!r[0]||!r[1])throw new Error('sem db');return r[1].id().then(function(id){return r[0].doc('leads/'+id).set(l)})});
-}
 $('go').addEventListener('click',function(){
  var er=$('err');er.hidden=true;
  var nome=$('f-nome').value.trim(),cro=$('f-cro').value.trim(),tel=$('f-tel').value.trim(),mun=$('f-mun').value.trim(),uf=$('f-uf').value,a={},t={},falta=false,msg='';
@@ -363,7 +361,7 @@ $('go').addEventListener('click',function(){
  if(saved){dm.textContent='Seu cadastro já foi registrado nesta visita.';return}
  var lead={nome:nome,cro:cro,telefone:tel,municipio:mun,uf:uf,tipos:Object.keys(t),respostas:a,consentimento:true,criadoEm:new Date().toISOString()};
  $('go').disabled=true;
- toSheets(lead).catch(function(){return toDb(lead)}).then(function(){saved=true;dm.textContent='Cadastro registrado. Obrigado.'}).catch(function(){dm.textContent='Seu checklist foi personalizado, mas não foi possível registrar o cadastro agora. Tente novamente mais tarde.'}).then(function(){$('go').disabled=false});
+ (window.claude&&claude.use?Promise.all([claude.use('db'),claude.use('user')]):Promise.resolve([null,null])).then(function(r){if(!r[0]||!r[1])throw 0;return r[1].id().then(function(id){return r[0].doc('leads/'+id).set(lead)})}).then(function(){saved=true;dm.textContent='Cadastro registrado. Obrigado.'}).catch(function(){dm.textContent='Seu checklist foi personalizado, mas não foi possível registrar o cadastro: a gravação só funciona para pessoas autorizadas pelo administrador do site.'}).then(function(){$('go').disabled=false});
 });
 try{var pf=JSON.parse(localStorage.getItem('rdc1002-perfil')||'null');if(pf&&pf.t){SEL={};pf.t.forEach(function(k){SEL[k]=1});$('f-mun').value=pf.m;$('f-uf').value=pf.u;$('f-nome').value=pf.n||'';$('f-cro').value=pf.c||'';paintChips();showRes(pf.m,pf.u)}}catch(x){}
 var PD=[
@@ -417,6 +415,12 @@ function genPops(){
 $('res').addEventListener('click',function(e){if(e.target.id=='gp')genPops()});
 $('pops').addEventListener('click',function(e){if(e.target.id!='dl')return;var m=$('dlmsg');(window.claude&&claude.use?claude.use('downloads'):Promise.resolve(null)).then(function(dl){if(!dl){m.textContent='Não foi possível baixar aqui. Abra cada POP e copie o texto.';return}return dl.save({filename:'POPs-'+POPNAME+'.html',data:POPDOC}).then(function(){m.textContent='Arquivo salvo. Abra no navegador e use Imprimir para gerar PDF.'})}).catch(function(er){m.textContent=(er&&er.code=='declined')?'Download cancelado.':'Não foi possível salvar o arquivo.'})});
 draw();
+</script>
+<script>
+(function(){var T=new Date("2026-12-11T23:59:59-03:00").getTime(),c=document.getElementById("cd");function p(n){return n<10?"0"+n:""+n}
+function tick(){var d=T-Date.now();if(d<=0){c.className="cd end";c.innerHTML="<small>Prazo de adequação (art. 182)</small><b>O prazo encerrou em 11/12/2026</b>";return false}
+var x=Math.floor(d/1000);document.getElementById("cd-d").textContent=Math.floor(x/86400);document.getElementById("cd-h").textContent=p(Math.floor(x%86400/3600));document.getElementById("cd-m").textContent=p(Math.floor(x%3600/60));document.getElementById("cd-s").textContent=p(x%60);return true}
+if(tick()){var i=setInterval(function(){if(!tick())clearInterval(i)},1000)}})();
 </script>
 </body>
 </html>
